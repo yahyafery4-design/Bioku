@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7139c9">
+<title>My Personal Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Lobster&family=Oswald:wght@400;700&family=Pacifico&family=Playfair+Display:wght@400;700&family=Sacramento&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#7139c9;--blue:#398bdc;--light:#f3f1fb;--text:#29243b;--card:#fff;--input:#faf9ff;--border:#dedbea;--chosen-font:Arial,sans-serif;--chosen-size:16px;--chosen-weight:400;--chosen-style:normal;--chosen-text-color:#29243b}
+body{font-family:var(--chosen-font);font-size:var(--chosen-size);font-weight:var(--chosen-weight);font-style:var(--chosen-style);background:var(--light);color:var(--chosen-text-color);transition:.3s}
+body.dark-mode{--light:#171525;--text:#f4f1ff;--card:#242137;--input:#302b45;--border:#51496b}
+header{background:linear-gradient(120deg,var(--purple),var(--blue));color:white;text-align:center;padding:30px 15px}
+header h1{font-size:25px;margin-bottom:8px}header p{font-size:13px;opacity:.9}
+.container{max-width:850px;margin:22px auto;padding:12px}
+.card,.auth-card,.settings-panel{background:var(--card);color:var(--text);border-radius:17px;padding:20px;margin-bottom:17px;box-shadow:0 5px 20px #28204a12}
+h3{color:var(--purple);margin-bottom:17px;font-size:18px}
+.auth-card{padding:15px}
+.create-account-btn{width:100%;min-height:66px;background:var(--card);color:var(--purple);text-align:left;padding:15px 18px;font-size:20px;font-weight:800;box-shadow:0 3px 12px #28204a10}
+.small-note{font-size:12px;line-height:1.5;color:#777;margin:10px 4px 2px}
+.auth-row{display:flex;gap:10px;flex-wrap:wrap}.auth-row button{flex:1;min-width:150px}
+.logout-btn{background:#eee;color:#333}
+.share-box{padding:12px;border:1px dashed var(--border);border-radius:10px;overflow-wrap:anywhere;margin-top:12px;font-size:13px}
+.cover{height:190px;border-radius:13px;background:linear-gradient(120deg,var(--purple),var(--blue));background-size:cover;background-position:center}
+.profile{text-align:center;margin-top:-58px;position:relative}
+.profile img{width:115px;height:115px;object-fit:cover;border-radius:50%;border:5px solid var(--card);background:#eee}
+.profile h2{font-size:22px;margin-top:9px}.profile p{font-size:13px;color:#777;margin-top:5px}
+body.dark-mode .profile p{color:#c4bdd6}
+.bio-preview{text-align:center;line-height:1.6;margin-top:14px;overflow-wrap:anywhere}
+.social-preview{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:13px}
+.social-preview a{text-decoration:none;background:#f0eaff;color:var(--purple);padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+body.dark-mode .social-preview a{background:#38304f;color:#d4bdff}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--input);outline:none;font-size:14px;color:var(--text);font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}textarea{min-height:90px;resize:vertical}
+.upload{display:block;text-align:center;padding:15px;background:#f4efff;color:var(--purple);border:1px dashed #9d7be0;border-radius:10px;cursor:pointer;margin-top:8px}
+body.dark-mode .upload{background:#38304f;color:#d4bdff}.upload input{display:none}
+.grid,.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:10px;padding:14px;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.6;cursor:not-allowed}.save{width:100%;background:linear-gradient(120deg,var(--purple),var(--blue));color:white}
+.reset{width:100%;margin-top:10px;background:#f1eafa;color:var(--purple)}
+body.dark-mode .reset{background:#38304f;color:#d4bdff}
+.status{text-align:center;font-size:12px;color:#777;padding:12px;line-height:1.5}
+body.dark-mode .status{color:#c4bdd6}footer{text-align:center;padding:20px;color:#888;font-size:12px}
+.settings-button{width:100%;margin-bottom:15px;background:var(--purple);color:white}
+.settings-panel{display:none}.settings-panel.active{display:block}
+.settings-panel button{width:100%;margin-top:12px;background:var(--purple);color:white}
+.settings-panel input[type=color]{height:52px;padding:5px;cursor:pointer}
+.settings-info,.font-sample{font-size:12px;color:#888;margin-top:12px;line-height:1.5}
+.font-preview{margin-top:12px;padding:18px 12px;min-height:90px;border:1px dashed var(--border);border-radius:12px;background:var(--input);text-align:center;overflow-wrap:anywhere}
+.font-preview .preview-main{font-size:28px;line-height:1.35}.font-preview .preview-sub{font-size:12px;margin-top:8px;opacity:.75}
+.range-line{display:flex;align-items:center;gap:10px}.range-line input{padding:0}.range-value{min-width:48px;text-align:right;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:550px){.grid,.setting-grid{grid-template-columns:1fr}.cover{height:150px}.card,.auth-card,.settings-panel{padding:17px}.font-preview .preview-main{font-size:24px}.create-account-btn{font-size:18px}}
+</style>
+</head>
+<body>
+<header><h1>🌐 MY PERSONAL PROFILE</h1><p>Kelola identitas dan informasi pribadi Anda</p></header>
+<main class="container">
+<section class="auth-card">
+ <div id="signedOut">
+  <button class="create-account-btn" id="googleLogin" type="button">🔐 BUAT AKUN</button>
+  <p class="small-note">Tekan tombol ini untuk masuk menggunakan akun Google. Jika pertama kali masuk, akun profil akan dibuat otomatis.</p>
+ </div>
+ <div id="signedIn" class="hidden">
+  <h3>👤 AKUN ANDA</h3><p id="accountInfo" class="small-note">Anda sudah masuk.</p>
+  <div class="auth-row" style="margin-top:12px"><button class="logout-btn" id="logoutButton" type="button">KELUAR</button></div>
+  <div id="shareArea" class="share-box hidden"><strong>Tautan profil publik Anda:</strong><div id="shareLink" style="margin:8px 0"></div><button id="copyLink" type="button" style="width:100%;background:var(--purple);color:white">📋 SALIN TAUTAN PROFIL</button></div>
+ </div>
+</section>
+<button class="settings-button" type="button" id="toggleSettingsButton">⚙️ PENGATURAN TAMPILAN</button>
+<section class="settings-panel" id="settingsPanel">
+ <h3>⚙️ Pengaturan Tampilan</h3>
+ <label for="themeSetting">🌙 Mode Tampilan</label><select id="themeSetting"><option value="light">☀️ Mode Terang</option><option value="dark">🌙 Mode Gelap</option></select>
+ <label for="fontSetting">🔤 Pilih Gaya Tulisan</label>
+ <select id="fontSetting">
+  <optgroup label="Handwriting / Script"><option value="Great Vibes">Elegant Script — Great Vibes</option><option value="Dancing Script">Smooth — Dancing Script</option><option value="Sacramento">Chic — Sacramento</option><option value="Caveat">Spontaneous — Caveat</option><option value="Pacifico">Fun — Pacifico</option><option value="Lobster">Bold Script — Lobster</option><option value="Shadows Into Light">Handwritten — Shadows Into Light</option></optgroup>
+  <optgroup label="Elegant / Classic"><option value="Playfair Display">Vogue — Playfair Display</option><option value="Cormorant Garamond">Beautiful — Cormorant Garamond</option><option value="Abril Fatface">Retro Display — Abril Fatface</option></optgroup>
+  <optgroup label="Modern / Bold"><option value="Bebas Neue">Modern — Bebas Neue</option><option value="Oswald">Reliable — Oswald</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Courier New">Courier New</option><option value="Trebuchet MS">Trebuchet MS</option></optgroup>
+ </select>
+ <p class="font-sample">Font dekoratif memerlukan koneksi internet saat pertama kali dimuat.</p>
+ <div class="setting-grid">
+  <div><label for="fontSizeSetting">📏 Ukuran Tulisan</label><div class="range-line"><input type="range" id="fontSizeSetting" min="12" max="24" value="16"><span class="range-value" id="fontSizeValue">16 px</span></div></div>
+  <div><label for="fontWeightSetting">💪 Ketebalan Tulisan</label><select id="fontWeightSetting"><option value="400">Normal</option><option value="500">Medium</option><option value="600">Semi Bold</option><option value="700">Bold</option></select></div>
+  <div><label for="fontStyleSetting">✍️ Bentuk Tulisan</label><select id="fontStyleSetting"><option value="normal">Normal</option><option value="italic">Miring / Italic</option></select></div>
+  <div><label for="textColorSetting">🎨 Warna Tulisan</label><input type="color" id="textColorSetting" value="#29243b"></div>
+ </div>
+ <label for="colorSetting">🌈 Warna Dasar Website</label><input type="color" id="colorSetting" value="#7139c9">
+ <div class="font-preview"><div class="preview-main" id="previewMain">Tulisan Indah Anda</div><div class="preview-sub">Contoh tampilan gaya tulisan</div></div>
+ <button type="button" id="saveSettingsButton">💾 SIMPAN PENGATURAN</button><button type="button" id="resetSettingsButton">↩️ KEMBALIKAN PENGATURAN AWAL</button>
+ <p class="settings-info">Pengaturan tampilan disimpan pada browser perangkat ini. Data profil disimpan di Firebase.</p>
+</section>
+<section class="card" id="profileCard">
+ <div class="cover" id="cover"></div>
+ <div class="profile"><img id="profilePhoto" src="https://placehold.co/200x200?text=PROFILE" alt="Foto profil"><h2 id="showName">Nama Kamu</h2><p id="showJob">Pekerjaan / Profesi</p><p id="showAddress">Alamat Kamu</p></div>
+ <div class="bio-preview"><p id="showBio">Tuliskan sesuatu tentang dirimu...</p><div class="social-preview" id="showLinks"></div></div>
+</section>
+<section id="editArea" class="hidden">
+ <div class="card"><h3>📸 Foto Profil dan Sampul</h3><label>Foto Profil</label><label class="upload">📷 Pilih Foto Profil<input type="file" accept="image/jpeg,image/png,image/webp" id="profileFile"></label><label>Foto Sampul</label><label class="upload">🖼️ Pilih Foto Sampul<input type="file" accept="image/jpeg,image/png,image/webp" id="coverFile"></label><p class="status">Format gambar otomatis dikompres. Maksimal ukuran file asli 5 MB.</p></div>
+ <div class="card"><h3>👤 Biodata Lengkap</h3><label for="name">Nama Lengkap</label><input id="name" placeholder="Masukkan nama lengkap"><label for="address">Alamat</label><input id="address" placeholder="Masukkan alamat"><div class="grid"><div><label for="birth">Tanggal Lahir</label><input id="birth" type="date"></div><div><label for="job">Pekerjaan</label><input id="job" placeholder="Pekerjaan"></div></div><label for="email">Email</label><input id="email" type="email" placeholder="Alamat email"><label for="phone">Nomor Telepon</label><input id="phone" type="tel" placeholder="Nomor telepon"><label for="bio">Tentang Saya / Bio</label><textarea id="bio" placeholder="Ceritakan tentang diri Anda..."></textarea></div>
+ <div class="card"><h3>🌐 Situs Web Pribadi</h3><label for="website">Alamat Website</label><input id="website" placeholder="https://websitekamu.com"></div>
+ <div class="card"><h3>🔗 Media Sosial</h3><div class="grid"><div><label for="instagram">Instagram</label><input id="instagram" placeholder="https://instagram.com/"></div><div><label for="facebook">Facebook</label><input id="facebook" placeholder="https://facebook.com/"></div><div><label for="tiktok">TikTok</label><input id="tiktok" placeholder="https://tiktok.com/@"></div><div><label for="twitter">X / Twitter</label><input id="twitter" placeholder="https://x.com/"></div></div></div>
+ <button class="save" id="saveButton" type="button">💾 SIMPAN BIODATA</button><button class="reset" id="resetButton" type="button">🗑️ HAPUS DATA PROFIL</button>
+</section>
+<div class="status" id="status" role="status" aria-live="polite">Menyiapkan website...</div>
+</main>
+<footer>My Personal Profile © 2026</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* GANTI nilai GANTI_... dengan konfigurasi Firebase Web App Anda. */
+const firebaseConfig={
+ apiKey:"GANTI_API_KEY",
+ authDomain:"GANTI_AUTH_DOMAIN",
+ projectId:"GANTI_PROJECT_ID",
+ storageBucket:"GANTI_STORAGE_BUCKET",
+ messagingSenderId:"GANTI_MESSAGING_SENDER_ID",
+ appId:"GANTI_APP_ID"
+};
+/* Cloudinary harus memakai Upload Preset bertipe Unsigned. Jangan masukkan API Secret ke sini. */
+const CLOUDINARY_CLOUD_NAME="jovndv66";
+const CLOUDINARY_UPLOAD_PRESET="myprofile_upload_Bioku";
+const $=id=>document.getElementById(id);
+const required=["apiKey","authDomain","projectId","messagingSenderId","appId"];
+const missing=required.filter(k=>!firebaseConfig[k]||firebaseConfig[k].startsWith("GANTI_"));
+if(missing.length){$("status").textContent="Lengkapi konfigurasi Firebase: "+missing.join(", ");throw new Error("Konfigurasi Firebase belum lengkap.");}
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+const db=getFirestore(app);
+const fields=["name","address","birth","job","email","phone","bio","website","instagram","facebook","tiktok","twitter"];
+let currentUser=null,profileImageBlob=null,coverImageBlob=null,profileImageUrl="",coverImageUrl="",isPublicView=false,profilePreviewObjectUrl="",coverPreviewObjectUrl="";
+const setStatus=message=>$("status").textContent=message;
+
+function toggleEdit(show){
+ $("editArea").classList.toggle("hidden",!show);
+ $("settingsPanel").classList.toggle("hidden",isPublicView);
+ if(!show)$("settingsPanel").classList.remove("active");
+}
+$("toggleSettingsButton").addEventListener("click",()=>$("settingsPanel").classList.toggle("active"));
+
+const DEFAULT={theme:"light",font:"Arial",fontSize:16,fontWeight:"400",fontStyle:"normal",textColor:"#29243b",color:"#7139c9"};
+const FONTS=["Great Vibes","Dancing Script","Sacramento","Caveat","Pacifico","Lobster","Shadows Into Light","Playfair Display","Cormorant Garamond","Abril Fatface","Bebas Neue","Oswald","Arial","Georgia","Verdana","Courier New","Trebuchet MS"];
+function readSettings(){return{theme:$("themeSetting").value,font:$("fontSetting").value,fontSize:Number($("fontSizeSetting").value),fontWeight:$("fontWeightSetting").value,fontStyle:$("fontStyleSetting").value,textColor:$("textColorSetting").value,color:$("colorSetting").value};}
+function validateSettings(s){
+ s={...DEFAULT,...(s||{})};
+ if(!["light","dark"].includes(s.theme))s.theme="light";
+ if(!FONTS.includes(s.font))s.font="Arial";
+ if(!Number.isFinite(Number(s.fontSize))||s.fontSize<12||s.fontSize>24)s.fontSize=16;
+ if(!["400","500","600","700"].includes(String(s.fontWeight)))s.fontWeight="400";
+ if(!["normal","italic"].includes(s.fontStyle))s.fontStyle="normal";
+ if(!/^#[0-9a-f]{6}$/i.test(s.color))s.color=DEFAULT.color;
+ if(!/^#[0-9a-f]{6}$/i.test(s.textColor))s.textColor=DEFAULT.textColor;
+ return s;
+}
+function applySettings(settings){
+ const x=validateSettings(settings),font=`"${x.font}", sans-serif`;
+ document.body.classList.toggle("dark-mode",x.theme==="dark");
+ const root=document.documentElement;
+ root.style.setProperty("--chosen-font",font);
+ root.style.setProperty("--chosen-size",x.fontSize+"px");
+ root.style.setProperty("--chosen-weight",x.fontWeight);
+ root.style.setProperty("--chosen-style",x.fontStyle);
+ root.style.setProperty("--chosen-text-color",x.textColor);
+ root.style.setProperty("--purple",x.color);
+ root.style.setProperty("--blue",`color-mix(in srgb, ${x.color} 65%, #398bdc)`);
+ $("themeSetting").value=x.theme;$("fontSetting").value=x.font;
+ $("fontSizeSetting").value=x.fontSize;$("fontSizeValue").textContent=x.fontSize+" px";
+ $("fontWeightSetting").value=x.fontWeight;$("fontStyleSetting").value=x.fontStyle;
+ $("textColorSetting").value=x.textColor;$("colorSetting").value=x.color;
+ $("previewMain").style.fontFamily=font;$("previewMain").style.fontSize=Math.max(22,x.fontSize+12)+"px";
+ $("previewMain").style.fontWeight=x.fontWeight;$("previewMain").style.fontStyle=x.fontStyle;$("previewMain").style.color=x.textColor;
+ document.querySelector('meta[name="theme-color"]').content=x.theme==="dark"?"#171525":x.color;
+}
+try{applySettings(validateSettings(JSON.parse(localStorage.getItem("myProfileSettings")||"null")));}
+catch{applySettings(DEFAULT);}
+["themeSetting","fontSetting","fontSizeSetting","fontWeightSetting","fontStyleSetting","textColorSetting","colorSetting"].forEach(id=>$(id).addEventListener("input",()=>applySettings(readSettings())));
+$("saveSettingsButton").addEventListener("click",()=>{try{const s=validateSettings(readSettings());localStorage.setItem("myProfileSettings",JSON.stringify(s));applySettings(s);alert("Pengaturan tampilan berhasil disimpan.");}catch(e){alert("Gagal menyimpan: "+e.message);}});
+$("resetSettingsButton").addEventListener("click",()=>{if(!confirm("Kembalikan pengaturan tampilan?"))return;localStorage.removeItem("myProfileSettings");applySettings(DEFAULT);});
+
+function validURL(value){
+ if(!value||!value.trim())return null;
+ try{const v=/^https?:\/\//i.test(value.trim())?value.trim():"https://"+value.trim();const u=new URL(v);return["http:","https:"].includes(u.protocol)?u.href:null;}catch{return null;}
+}
+function addSocialLink(box,label,value){
+ const url=validURL(value||"");if(!url)return;
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;box.appendChild(a);
+}
+function updatePreview(){
+ $("showName").textContent=$("name").value.trim()||"Nama Kamu";
+ $("showJob").textContent=$("job").value.trim()||"Pekerjaan / Profesi";
+ $("showAddress").textContent=$("address").value.trim()||"Alamat Kamu";
+ $("showBio").textContent=$("bio").value.trim()||"Tuliskan sesuatu tentang dirimu...";
+ const box=$("showLinks");box.replaceChildren();
+ [["website","Website"],["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["twitter","X / Twitter"]].forEach(([id,label])=>addSocialLink(box,label,$(id).value));
+}
+fields.forEach(id=>$(id).addEventListener("input",updatePreview));
+function showImages(){
+ $("profilePhoto").src=profileImageUrl||"https://placehold.co/200x200?text=PROFILE";
+ $("cover").style.backgroundImage=coverImageUrl?`url("${coverImageUrl}")`:"";
+}
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){reject(new Error("Gunakan gambar JPG, PNG, atau WEBP."));return;}
+  const reader=new FileReader();reader.onerror=()=>reject(new Error("Gagal membaca gambar."));
+  reader.onload=()=>{
+   const img=new Image();img.onerror=()=>reject(new Error("Gambar tidak dapat dibuka."));
+   img.onload=()=>{
+    const max=1200,ratio=Math.min(1,max/img.width,max/img.height),canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*ratio));canvas.height=Math.max(1,Math.round(img.height*ratio));
+    const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Gagal mengompres gambar.")),"image/jpeg",.78);
+   };img.src=reader.result;
+  };reader.readAsDataURL(file);
+ });
+}
+async function handleImage(event,type){
+ const file=event.target.files?.[0];if(!file)return;
+ if(file.size>5*1024*1024){alert("Ukuran foto asli maksimal 5 MB.");event.target.value="";return;}
+ try{
+  setStatus("Memproses foto...");const blob=await compressImage(file),url=URL.createObjectURL(blob);
+  if(type==="profile"){if(profilePreviewObjectUrl)URL.revokeObjectURL(profilePreviewObjectUrl);profilePreviewObjectUrl=url;profileImageBlob=blob;$("profilePhoto").src=url;}
+  else{if(coverPreviewObjectUrl)URL.revokeObjectURL(coverPreviewObjectUrl);coverPreviewObjectUrl=url;coverImageBlob=blob;$("cover").style.backgroundImage=`url("${url}")`;}
+  setStatus("Foto siap. Tekan SIMPAN BIODATA untuk mengunggah foto.");
+ }catch(e){alert(e.message);setStatus("Gagal memproses foto: "+e.message);}
+ finally{event.target.value="";}
+}
+$("profileFile").addEventListener("change",e=>handleImage(e,"profile"));
+$("coverFile").addEventListener("change",e=>handleImage(e,"cover"));
+
+async function uploadImageIfChanged(blob,type,oldUrl){
+ if(!blob)return oldUrl||"";
+ const form=new FormData();form.append("file",blob,type+".jpg");form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+ const endpoint=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+ const response=await fetch(endpoint,{method:"POST",body:form});
+ let result;try{result=await response.json();}catch{throw new Error("Respons Cloudinary tidak dapat dibaca.");}
+ if(!response.ok)throw new Error(result.error?.message||"Gagal mengunggah foto ke Cloudinary.");
+ if(!result.secure_url)throw new Error("Cloudinary tidak memberikan alamat foto.");
+ return result.secure_url;
+}
+async function loadOwnProfile(user){
+ setStatus("Mengambil biodata dari Firebase...");
+ const snap=await getDoc(doc(db,"profiles",user.uid));
+ if(!snap.exists()){
+  fields.forEach(id=>$(id).value="");profileImageUrl="";coverImageUrl="";profileImageBlob=null;coverImageBlob=null;
+  showImages();updatePreview();setStatus("Akun siap. Silakan isi biodata dan simpan.");return;
+ }
+ const d=snap.data();fields.forEach(id=>$(id).value=d[id]||"");
+ profileImageUrl=d.profileImageUrl||"";coverImageUrl=d.coverImageUrl||"";profileImageBlob=null;coverImageBlob=null;
+ showImages();updatePreview();setStatus("Profil berhasil dimuat dari Firebase.");
+}
+async function loadPublicProfile(uid){
+ isPublicView=true;toggleEdit(false);$("signedOut").classList.add("hidden");$("signedIn").classList.add("hidden");$("toggleSettingsButton").classList.add("hidden");
+ setStatus("Memuat profil publik...");
+ const snap=await getDoc(doc(db,"publicProfiles",uid));
+ if(!snap.exists()){setStatus("Profil tidak ditemukan atau belum dipublikasikan.");return;}
+ const d=snap.data();$("showName").textContent=d.name||"Nama";$("showJob").textContent=d.job||"";
+ $("showAddress").textContent=d.address||"";$("showBio").textContent=d.bio||"";
+ profileImageUrl=d.profileImageUrl||"";coverImageUrl=d.coverImageUrl||"";showImages();
+ const box=$("showLinks");box.replaceChildren();
+ [["website","Website"],["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["twitter","X / Twitter"]].forEach(([id,label])=>addSocialLink(box,label,d[id]));
+ setStatus("Menampilkan profil publik.");
+}
+async function saveProfile(){
+ if(!currentUser){alert("Tekan BUAT AKUN dan masuk dengan Google terlebih dahulu.");return;}
+ const btn=$("saveButton");btn.disabled=true;btn.textContent="MENYIMPAN...";
+ try{
+  const uid=currentUser.uid;
+  profileImageUrl=await uploadImageIfChanged(profileImageBlob,"profile",profileImageUrl);
+  coverImageUrl=await uploadImageIfChanged(coverImageBlob,"cover",coverImageUrl);
+  const data={};fields.forEach(id=>data[id]=$(id).value.trim());
+  await setDoc(doc(db,"profiles",uid),{...data,profileImageUrl,coverImageUrl,updatedAt:serverTimestamp()},{merge:true});
+  /* Email, nomor telepon, dan tanggal lahir disimpan privat, tidak ditampilkan di profil publik. */
+  const publicData={name:data.name,address:data.address,job:data.job,bio:data.bio,website:data.website,instagram:data.instagram,facebook:data.facebook,tiktok:data.tiktok,twitter:data.twitter,profileImageUrl,coverImageUrl,updatedAt:serverTimestamp()};
+  await setDoc(doc(db,"publicProfiles",uid),publicData);
+  profileImageBlob=null;coverImageBlob=null;
+  if(profilePreviewObjectUrl)URL.revokeObjectURL(profilePreviewObjectUrl);if(coverPreviewObjectUrl)URL.revokeObjectURL(coverPreviewObjectUrl);
+  profilePreviewObjectUrl="";coverPreviewObjectUrl="";showImages();
+  const link=location.origin+location.pathname+"?uid="+encodeURIComponent(uid);
+  $("shareLink").textContent=link;$("shareArea").classList.remove("hidden");
+  setStatus("Biodata dan foto berhasil disimpan.");alert("Profil berhasil disimpan online! Tautan profil publik tersedia di bagian akun.");
+ }catch(e){
+  console.error(e);setStatus("Gagal menyimpan: "+e.message);
+  alert("Gagal menyimpan profil.\n\n"+e.message+"\n\nPeriksa konfigurasi Cloudinary, Upload Preset Unsigned, Firestore Rules, dan koneksi internet.");
+ }finally{btn.disabled=false;btn.textContent="💾 SIMPAN BIODATA";}
+}
+$("saveButton").addEventListener("click",saveProfile);
+async function resetProfile(){
+ if(!currentUser){alert("Masuk terlebih dahulu.");return;}
+ if(!confirm("Hapus biodata dan tautan foto dari database? File foto di Cloudinary tidak ikut terhapus."))return;
+ try{
+  await deleteDoc(doc(db,"profiles",currentUser.uid));await deleteDoc(doc(db,"publicProfiles",currentUser.uid));
+  fields.forEach(id=>$(id).value="");profileImageBlob=null;coverImageBlob=null;profileImageUrl="";coverImageUrl="";
+  if(profilePreviewObjectUrl)URL.revokeObjectURL(profilePreviewObjectUrl);if(coverPreviewObjectUrl)URL.revokeObjectURL(coverPreviewObjectUrl);
+  profilePreviewObjectUrl="";coverPreviewObjectUrl="";showImages();updatePreview();$("shareArea").classList.add("hidden");
+  setStatus("Data profil berhasil dihapus dari Firestore.");
+ }catch(e){alert("Gagal menghapus profil: "+e.message);}
+}
+$("resetButton").addEventListener("click",resetProfile);
+
+/* BUAT AKUN: mengalihkan pengunjung ke Google. Firebase Auth membuat akun pada login pertama. */
+$("googleLogin").addEventListener("click",async()=>{
+ const btn=$("googleLogin");btn.disabled=true;setStatus("Mengalihkan ke Google untuk masuk...");
+ try{await signInWithRedirect(auth,provider);}
+ catch(e){console.error(e);btn.disabled=false;setStatus("Login Google gagal: "+e.message);alert("Login Google gagal: "+e.message+"\nPastikan Google aktif di Firebase Authentication dan domain situs ada di Authorized domains.");}
+});
+$("logoutButton").addEventListener("click",async()=>{try{await signOut(auth);location.href=location.pathname;}catch(e){alert("Gagal keluar: "+e.message);}});
+$("copyLink").addEventListener("click",async()=>{
+ const value=$("shareLink").textContent;
+ try{await navigator.clipboard.writeText(value);alert("Tautan profil berhasil disalin.");}
+ catch{prompt("Salin tautan profil ini:",value);}
+});
+try{await getRedirectResult(auth);}catch(e){console.error(e);setStatus("Proses masuk Google belum berhasil: "+e.message);}
+onAuthStateChanged(auth,async user=>{
+ const publicUid=new URLSearchParams(location.search).get("uid");
+ if(publicUid){try{await loadPublicProfile(publicUid);}catch(e){console.error(e);setStatus("Tidak dapat memuat profil publik: "+e.message);}return;}
+ currentUser=user;
+ if(user){
+  $("signedOut").classList.add("hidden");$("signedIn").classList.remove("hidden");
+  $("accountInfo").textContent="Masuk sebagai "+(user.email||user.displayName||"pengguna");toggleEdit(true);
+  try{
+   await loadOwnProfile(user);
+   const link=location.origin+location.pathname+"?uid="+encodeURIComponent(user.uid);
+   $("shareLink").textContent=link;$("shareArea").classList.remove("hidden");
+  }catch(e){console.error(e);setStatus("Gagal mengambil data. Periksa Firestore Rules: "+e.message);}
+ }else{
+  $("signedOut").classList.remove("hidden");$("signedIn").classList.add("hidden");$("shareArea").classList.add("hidden");
+  toggleEdit(false);setStatus("Tekan BUAT AKUN untuk masuk dengan Google dan membuat profil sendiri.");
+ }
+});
+</script>
+</body>
+</html>
